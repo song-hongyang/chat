@@ -1,0 +1,61 @@
+# Audio-to-Audio 智能客服系统配置
+
+# 服务器配置
+server:
+  host: "0.0.0.0"
+  port: 8765
+  websocket_path: "/ws"
+  
+# 音频配置
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 480  # 30ms at 16kHz
+  format: "int16"
+
+# VAD 配置 (Silero)
+vad:
+  threshold: 0.5
+  min_speech_duration_ms: 250
+  max_speech_duration_s: 30
+  min_silence_duration_ms: 500
+  speech_pad_ms: 300
+
+# STT 配置 (SenseVoice)
+stt:
+  model: "iic/SenseVoiceSmall"
+  language: "auto"
+  use_itn: true
+  batch_size: 1
+
+# LLM 配置 (Qwen2.5)
+llm:
+  model: "qwen2.5-instruct"
+  api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  temperature: 0.7
+  max_tokens: 1024
+  system_prompt: |
+    你是一个专业的智能客服助手。请用简洁、友好的方式回答用户的问题。
+    如果不确定答案，请诚实地说不知道，并建议用户联系人工客服。
+
+# RAG 配置
+rag:
+  enabled: true
+  vector_db_path: "./data/vector_db"
+  embedding_model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  top_k: 3
+  score_threshold: 0.7
+
+# TTS 配置 (CosyVoice)
+tts:
+  model: "CosyVoice-300M"
+  voice: "中文女"
+  speed: 1.0
+  streaming: true
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+  file: "./logs/app.log"
+  rotation: "10 MB"
