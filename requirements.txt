@@ -1,5 +1,4 @@
 # Core Framework
-pipecat-ai>=0.0.30
 pipecat-ai[daily,silero]>=0.0.30
 
 # WebSocket/WebRTC

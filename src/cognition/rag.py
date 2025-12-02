@@ -59,6 +59,7 @@ class RAGEngine:
         
         self._embedder = None
         self._vector_store = None
+        self._collection = None
         self._documents: dict[str, Document] = {}
     
     def initialize(self) -> None:

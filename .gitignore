@@ -77,8 +77,11 @@ logs/
 *.log
 
 # Data directories
-data/
+data/vector_db/
 *.db
+
+# But include sample knowledge base
+!data/knowledge_base.json
 
 # Model cache
 models/
